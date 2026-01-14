@@ -1,0 +1,16 @@
+{
+    "files.associations": {
+        "numbers": "cpp",
+        "iostream": "cpp",
+        "optional": "cpp",
+        "variant": "cpp"
+    },
+
+    "cmake.useCMakePresets": "always",
+    "cmake.configureOnOpen": true,
+    "cmake.preferredGenerators": [
+        "Ninja"
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+    "python-envs.pythonProjects": []
+}
