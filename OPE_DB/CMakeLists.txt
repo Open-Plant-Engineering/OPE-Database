@@ -1,46 +1,44 @@
-cmake_minimum_required(VERSION 3.15)
-project(OPE_DB)
 
-set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
+cmake_minimum_required(VERSION 3.20)
+project(OPE_DB LANGUAGES CXX)
 
-find_package(PostgreSQL REQUIRED)
+option(WITH_POSTGRES "Build PostgreSQL backend" OFF)
+
+# Dependencies via vcpkg manifest
 find_package(SQLite3 REQUIRED)
+if (WITH_POSTGRES)
+  find_package(PostgreSQL REQUIRED)
+endif()
 
-add_library(OPE_DB_lib STATIC
-    src/db.cpp
-    src/user.cpp
-    src/user_repository.cpp
-    src/SQLiteDatabase.cpp
+# Library
+add_library(OPE_DB_lib
+  src/db/SQLiteDatabase.cpp
 )
 
-target_include_directories(OPE_DB_lib PRIVATE
+if (WITH_POSTGRES)
+  target_sources(OPE_DB_lib PRIVATE src/db/PostgresDatabase.cpp)
+endif()
+
+# Public headers
+target_include_directories(OPE_DB_lib
+  PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-# target_include_directories for library
-target_include_directories(OPE_DB_lib PRIVATE 
-    ${PostgreSQL_INCLUDE_DIRS}
-    ${SQLite3_INCLUDE_DIRS})
-
-# target_link_libraries for library
-target_link_libraries(OPE_DB_lib PRIVATE
-    ${PostgreSQL_LIBRARIES}
-    ${SQLite3_LIBRARIES}
-    PostgreSQL::PostgreSQL
+# Link deps
+target_link_libraries(OPE_DB_lib
+  PUBLIC
     SQLite::SQLite3
 )
+if (WITH_POSTGRES)
+  target_link_libraries(OPE_DB_lib PUBLIC PostgreSQL::PostgreSQL)
+endif()
 
-add_executable(OPE_DB src/main.cpp)
+# Demo executable
+add_executable(OPE_DB_demo src/main.cpp)
+target_link_libraries(OPE_DB_demo PRIVATE OPE_DB_lib)
 
-target_include_directories(OPE_DB PRIVATE
-    ${CMAKE_CURRENT_SOURCE_DIR}/include
-)
-
-target_link_libraries(OPE_DB PRIVATE OPE_DB_lib)
-
-# for Testing
-enable_testing()
-add_subdirectory(Tests)
+# Tests
+if (BUILD_TESTING)
+  add_subdirectory(tests)
+endif()

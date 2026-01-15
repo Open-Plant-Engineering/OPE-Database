@@ -1,13 +1,12 @@
-cmake_minimum_required(VERSION 3.15)
-project(OPE-Database)
+
+cmake_minimum_required(VERSION 3.20)
+project(OPE-Database LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+include(CTest)
+# BUILD_TESTING is defined by CTest; ON by default when include(CTest) is used
 
 add_subdirectory(OPE_DB)
-# add_subdirectory(OPE_DBClient)
-# 
-# # Optional: allow turning off tests with -DBUILD_TESTING=OFF
-# if (BUILD_TESTING)
-#   include(CTest)
-#   add_subdirectory(Tests)
-# endif()
-
-find_package(GTest CONFIG REQUIRED)
