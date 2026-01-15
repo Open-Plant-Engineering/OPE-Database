@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "dependencies": [
     "libpq",
-    "sqlite3"
+    "sqlite3",
+    "gtest"
   ]
 }

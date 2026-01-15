@@ -10,4 +10,4 @@ add_subdirectory(OPE_DB)
 #   add_subdirectory(Tests)
 # endif()
 
-
+find_package(GTest CONFIG REQUIRED)
